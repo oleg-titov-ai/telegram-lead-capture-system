@@ -518,3 +518,7 @@ Treat Telegram albums as a bounded group keyed by `media_group_id`, while allowi
 ### Paid media messages
 
 Handle Telegram paid-media or paid-post messages as unsupported input unless the lead flow explicitly requests that content type. Do not attempt to unlock or copy protected media, treat payment metadata as consent or lead identity, or persist purchase details; return a neutral prompt for an allowed attachment and keep retries idempotent.
+
+### Chat background service updates
+
+Treat chat-background changes and similar appearance-only service messages as non-lead events. They must not advance the intake state, reset inactivity timers, create or merge a lead, or copy background metadata into records; ignore duplicate deliveries idempotently and keep routine logs free of chat and message identifiers.
