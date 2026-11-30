@@ -514,3 +514,7 @@ Maintenance note: document notification retry limits and the safe terminal statu
 ### Media album handling
 
 Treat Telegram albums as a bounded group keyed by `media_group_id`, while allowing for out-of-order, delayed, duplicate, or edited messages. Accept only the requested file types, define a short completion window for partial albums, and never use the group identifier as a lead identity or authorization signal.
+
+### Paid media messages
+
+Handle Telegram paid-media or paid-post messages as unsupported input unless the lead flow explicitly requests that content type. Do not attempt to unlock or copy protected media, treat payment metadata as consent or lead identity, or persist purchase details; return a neutral prompt for an allowed attachment and keep retries idempotent.
