@@ -522,3 +522,7 @@ Handle Telegram paid-media or paid-post messages as unsupported input unless the
 ### Chat background service updates
 
 Treat chat-background changes and similar appearance-only service messages as non-lead events. They must not advance the intake state, reset inactivity timers, create or merge a lead, or copy background metadata into records; ignore duplicate deliveries idempotently and keep routine logs free of chat and message identifiers.
+
+### Pinned-message service events
+
+Treat `pinned_message` service updates as chat administration, not as fresh lead input. Do not recursively ingest the embedded message, advance the current question, revive a closed intake, or copy its sender and content into lead records; ignore duplicate events idempotently and retain no message identifiers in routine diagnostics.
