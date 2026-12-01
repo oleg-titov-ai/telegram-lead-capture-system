@@ -538,3 +538,7 @@ Treat suggested-post creation, approval, rejection, payment, and refund events a
 ### Deleted business-message updates
 
 Treat deleted-business-message notifications as lifecycle signals, not authorization to erase or rewrite CRM data. Match only previously recorded references within the correct business connection, preserve required audit and consent records under the retention policy, and never infer identity, lead withdrawal, or deletion scope from message identifiers alone.
+
+### Write-access service updates
+
+Treat `write_access_allowed` and related access-grant service messages as permission metadata, not as lead consent or contact verification. They must not advance intake, create a CRM record, infer identity, or authorize marketing; acknowledge only within the reviewed flow and process duplicate updates idempotently without retaining service identifiers.
