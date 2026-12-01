@@ -526,3 +526,7 @@ Treat chat-background changes and similar appearance-only service messages as no
 ### Pinned-message service events
 
 Treat `pinned_message` service updates as chat administration, not as fresh lead input. Do not recursively ingest the embedded message, advance the current question, revive a closed intake, or copy its sender and content into lead records; ignore duplicate events idempotently and retain no message identifiers in routine diagnostics.
+
+### Chat boost events
+
+Treat chat-boost additions, removals, and boost-source metadata as administrative updates rather than lead input. They must not create or enrich a lead, advance the active question, grant write permission, or infer payer identity; process duplicate deliveries idempotently and exclude user, chat, and boost identifiers from routine logs.
