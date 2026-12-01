@@ -534,3 +534,7 @@ Treat chat-boost additions, removals, and boost-source metadata as administrativ
 ### Suggested-post updates
 
 Treat suggested-post creation, approval, rejection, payment, and refund events as channel workflow metadata rather than lead messages. They must not advance intake, infer consent or payer identity, copy proposed content into CRM records, or reopen a completed lead; handle duplicate and out-of-order lifecycle events idempotently.
+
+### Deleted business-message updates
+
+Treat deleted-business-message notifications as lifecycle signals, not authorization to erase or rewrite CRM data. Match only previously recorded references within the correct business connection, preserve required audit and consent records under the retention policy, and never infer identity, lead withdrawal, or deletion scope from message identifiers alone.
