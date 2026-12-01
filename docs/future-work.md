@@ -530,3 +530,7 @@ Treat `pinned_message` service updates as chat administration, not as fresh lead
 ### Chat boost events
 
 Treat chat-boost additions, removals, and boost-source metadata as administrative updates rather than lead input. They must not create or enrich a lead, advance the active question, grant write permission, or infer payer identity; process duplicate deliveries idempotently and exclude user, chat, and boost identifiers from routine logs.
+
+### Suggested-post updates
+
+Treat suggested-post creation, approval, rejection, payment, and refund events as channel workflow metadata rather than lead messages. They must not advance intake, infer consent or payer identity, copy proposed content into CRM records, or reopen a completed lead; handle duplicate and out-of-order lifecycle events idempotently.
