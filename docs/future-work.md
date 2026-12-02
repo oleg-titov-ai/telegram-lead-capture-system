@@ -550,3 +550,7 @@ Treat `connected_website` and similar login-link service messages as account met
 ### Business-connection lifecycle
 
 Handle business-connection creation, update, and removal as scoped integration state rather than lead content. Revalidate the authorized bot and connection before processing messages, stop intake cleanly after revocation, never merge leads across connections, and exclude connection and user identifiers from routine diagnostics.
+
+### Message-reaction updates
+
+Treat individual and aggregate message-reaction updates as engagement metadata rather than lead answers. They must not advance intake, reopen a lead, infer sentiment or consent, enrich contact records, or reset inactivity timers; process duplicate and reordered updates idempotently and exclude actor and message identifiers from logs.
