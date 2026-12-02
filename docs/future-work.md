@@ -542,3 +542,7 @@ Treat deleted-business-message notifications as lifecycle signals, not authoriza
 ### Write-access service updates
 
 Treat `write_access_allowed` and related access-grant service messages as permission metadata, not as lead consent or contact verification. They must not advance intake, create a CRM record, infer identity, or authorize marketing; acknowledge only within the reviewed flow and process duplicate updates idempotently without retaining service identifiers.
+
+### Connected-website service updates
+
+Treat `connected_website` and similar login-link service messages as account metadata rather than lead input. They must not advance intake, verify identity, grant marketing consent, or copy a domain into CRM fields; show only a neutral safety response when required and process duplicate deliveries idempotently.
