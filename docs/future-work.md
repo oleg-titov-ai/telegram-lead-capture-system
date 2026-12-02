@@ -546,3 +546,7 @@ Treat `write_access_allowed` and related access-grant service messages as permis
 ### Connected-website service updates
 
 Treat `connected_website` and similar login-link service messages as account metadata rather than lead input. They must not advance intake, verify identity, grant marketing consent, or copy a domain into CRM fields; show only a neutral safety response when required and process duplicate deliveries idempotently.
+
+### Business-connection lifecycle
+
+Handle business-connection creation, update, and removal as scoped integration state rather than lead content. Revalidate the authorized bot and connection before processing messages, stop intake cleanly after revocation, never merge leads across connections, and exclude connection and user identifiers from routine diagnostics.
