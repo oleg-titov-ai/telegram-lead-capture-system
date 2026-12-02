@@ -558,3 +558,7 @@ Treat individual and aggregate message-reaction updates as engagement metadata r
 ## Maintenance check — link-preview metadata isolation
 
 Treat Telegram link-preview options and generated web-page preview data as presentation metadata, not as lead answers. Ingestion must not fetch preview URLs, advance the lead flow, infer consent, enrich contact records, or reset inactivity timers from preview metadata; handle absent, changed, duplicate, and delayed previews idempotently and exclude URLs from routine logs.
+
+## Maintenance check — protected-content handling
+
+Treat Telegram protected-content metadata as a forwarding restriction, not as lead consent or a data-classification shortcut. Do not copy, re-host, quote, or forward protected media into owner notifications or exports; preserve the normal retention and authorization checks, make duplicate and edited updates harmless, and keep content flags and identifiers out of routine logs.
