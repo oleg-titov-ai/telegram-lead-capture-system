@@ -554,3 +554,7 @@ Handle business-connection creation, update, and removal as scoped integration s
 ### Message-reaction updates
 
 Treat individual and aggregate message-reaction updates as engagement metadata rather than lead answers. They must not advance intake, reopen a lead, infer sentiment or consent, enrich contact records, or reset inactivity timers; process duplicate and reordered updates idempotently and exclude actor and message identifiers from logs.
+
+## Maintenance check — link-preview metadata isolation
+
+Treat Telegram link-preview options and generated web-page preview data as presentation metadata, not as lead answers. Ingestion must not fetch preview URLs, advance the lead flow, infer consent, enrich contact records, or reset inactivity timers from preview metadata; handle absent, changed, duplicate, and delayed previews idempotently and exclude URLs from routine logs.
