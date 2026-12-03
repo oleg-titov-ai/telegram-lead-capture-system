@@ -570,3 +570,7 @@ Treat Telegram paid-post flags, star counts, and related commercial metadata as 
 ## Maintenance check — automatic-forward isolation
 
 Treat Telegram automatic-forward flags and linked-channel origin metadata as delivery context, not as a new lead message or verified sender identity. They must not advance intake, copy consent, merge contacts, trigger duplicate owner notifications, or reset inactivity timers; process repeated and delayed forwards idempotently and exclude source chat, message, and user identifiers from routine logs.
+
+## Maintenance check — message-effect metadata isolation
+
+Treat Telegram message-effect identifiers and presentation hints as decorative delivery metadata, not as lead answers, sentiment, urgency, or consent. They must not advance intake, rank or enrich a lead, trigger a second owner notification, or reset inactivity timers; process absent, changed, repeated, and unsupported effects idempotently and exclude effect, message, chat, and user identifiers from routine logs.
