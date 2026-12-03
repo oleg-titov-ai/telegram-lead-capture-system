@@ -562,3 +562,7 @@ Treat Telegram link-preview options and generated web-page preview data as prese
 ## Maintenance check — protected-content handling
 
 Treat Telegram protected-content metadata as a forwarding restriction, not as lead consent or a data-classification shortcut. Do not copy, re-host, quote, or forward protected media into owner notifications or exports; preserve the normal retention and authorization checks, make duplicate and edited updates harmless, and keep content flags and identifiers out of routine logs.
+
+## Maintenance check — paid-post metadata isolation
+
+Treat Telegram paid-post flags, star counts, and related commercial metadata as message-delivery context rather than lead answers or payment confirmation. They must not advance intake, change consent, create a transaction, enrich contact records, or reset inactivity timers; process edits, refunds, duplicates, and delayed updates idempotently and exclude monetary and message identifiers from routine logs.
