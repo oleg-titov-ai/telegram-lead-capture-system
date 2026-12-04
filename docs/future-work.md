@@ -582,3 +582,7 @@ Treat Telegram story references, repost details, and story-reply metadata as pre
 ## Maintenance check — offline-message metadata isolation
 
 Treat Telegram Business `is_from_offline` and related delayed-delivery metadata as transport context, not as evidence of sender availability, lead age, consent, or urgency. They must not reorder intake steps, merge contacts, trigger duplicate owner notifications, or reset inactivity timers; process repeated and delayed updates idempotently and exclude timing, connection, message, chat, and user identifiers from routine logs.
+
+## Maintenance check — sender-boost metadata isolation
+
+Treat Telegram `sender_boost_count` and related boost metadata as engagement context, not as lead priority, identity, consent, or payment status. They must not advance intake, enrich contacts, change routing, trigger duplicate owner notifications, or reset inactivity timers; process absent, changed, repeated, and delayed values idempotently and exclude counts, chat, message, and user identifiers from routine logs.
