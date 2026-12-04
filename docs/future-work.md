@@ -590,3 +590,7 @@ Treat Telegram `sender_boost_count` and related boost metadata as engagement con
 ## Maintenance check — business-bot rights validation
 
 Treat Telegram Business bot-rights updates as authorization metadata for explicitly configured business connections, never as lead content or user consent. Validate supported capabilities against the current connection before enabling an action, revoke access promptly when rights narrow, make repeated and delayed updates idempotent, and exclude capability sets, connection, chat, message, and user identifiers from routine logs.
+
+## Maintenance check — sender Business-bot isolation
+
+Treat Telegram `sender_business_bot` and business-connection references as routing metadata, not as verified customer identity, consent, or lead ownership. Accept them only for the currently authorized configured connection, prevent cross-connection contact merges and duplicate owner notifications, make edits and delayed updates idempotent, and exclude bot, connection, chat, message, and user identifiers from routine logs.
