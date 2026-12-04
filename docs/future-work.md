@@ -586,3 +586,7 @@ Treat Telegram Business `is_from_offline` and related delayed-delivery metadata 
 ## Maintenance check — sender-boost metadata isolation
 
 Treat Telegram `sender_boost_count` and related boost metadata as engagement context, not as lead priority, identity, consent, or payment status. They must not advance intake, enrich contacts, change routing, trigger duplicate owner notifications, or reset inactivity timers; process absent, changed, repeated, and delayed values idempotently and exclude counts, chat, message, and user identifiers from routine logs.
+
+## Maintenance check — business-bot rights validation
+
+Treat Telegram Business bot-rights updates as authorization metadata for explicitly configured business connections, never as lead content or user consent. Validate supported capabilities against the current connection before enabling an action, revoke access promptly when rights narrow, make repeated and delayed updates idempotent, and exclude capability sets, connection, chat, message, and user identifiers from routine logs.
