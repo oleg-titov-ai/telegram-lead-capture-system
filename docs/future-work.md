@@ -594,3 +594,7 @@ Treat Telegram Business bot-rights updates as authorization metadata for explici
 ## Maintenance check — sender Business-bot isolation
 
 Treat Telegram `sender_business_bot` and business-connection references as routing metadata, not as verified customer identity, consent, or lead ownership. Accept them only for the currently authorized configured connection, prevent cross-connection contact merges and duplicate owner notifications, make edits and delayed updates idempotent, and exclude bot, connection, chat, message, and user identifiers from routine logs.
+
+## Maintenance check — video-start metadata isolation
+
+Treat Telegram `video_start_timestamp` and related playback-position hints as presentation metadata, not as lead answers, urgency, consent, or evidence that media was viewed. They must not advance intake, enrich contacts, trigger duplicate owner notifications, or reset inactivity timers; process absent, changed, repeated, and unsupported values idempotently and exclude timestamps, media, message, chat, and user identifiers from routine logs.
