@@ -578,3 +578,7 @@ Treat Telegram message-effect identifiers and presentation hints as decorative d
 ## Maintenance check — story metadata isolation
 
 Treat Telegram story references, repost details, and story-reply metadata as presentation context rather than lead answers or verified identity. They must not advance intake, copy consent, merge contacts, trigger duplicate owner notifications, or reset inactivity timers; handle expired, unavailable, edited, repeated, and delayed story references idempotently and exclude story, chat, message, and user identifiers from routine logs.
+
+## Maintenance check — offline-message metadata isolation
+
+Treat Telegram Business `is_from_offline` and related delayed-delivery metadata as transport context, not as evidence of sender availability, lead age, consent, or urgency. They must not reorder intake steps, merge contacts, trigger duplicate owner notifications, or reset inactivity timers; process repeated and delayed updates idempotently and exclude timing, connection, message, chat, and user identifiers from routine logs.
