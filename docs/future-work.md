@@ -610,3 +610,7 @@ If Telegram direct-message topics are supported, treat `direct_messages_topic_id
 ## Telegram login URL safeguards
 
 If outbound messages use Telegram `login_url` buttons, allow only reviewed HTTPS origins and construct URLs from server-side configuration. Never place lead details, consent state, chat identifiers, or reusable credentials in the query string, fragment, or button label. Validate returned authorization data independently, enforce a short age limit, and keep retries from creating duplicate lead transitions.
+
+## Telegram copy-text button safeguards
+
+If outbound messages use Telegram `copy_text` buttons, generate their contents from reviewed server-side templates and enforce a short length limit. Never place lead details, consent state, chat identifiers, tokens, or internal URLs on the clipboard, and provide visible nearby text explaining what will be copied. Button retries and duplicate deliveries must not advance lead state or create additional notifications.
