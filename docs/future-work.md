@@ -602,3 +602,7 @@ Treat Telegram `video_start_timestamp` and related playback-position hints as pr
 ## Maintenance check — business-connection correlation
 
 Require every Telegram Business message, edit, deletion, and rights update carrying a business-connection identifier to match the currently authorized configured connection before touching lead state. Reject unknown, stale, or cross-tenant identifiers, make repeated and reordered updates idempotent, prevent contact merges and duplicate owner notifications, and exclude connection, bot, chat, message, and user identifiers from routine logs.
+
+## Direct-message topic routing
+
+If Telegram direct-message topics are supported, treat `direct_messages_topic_id` as routing metadata only. Accept it only in configured direct-message contexts, reject missing, stale, or cross-chat topic identifiers, and keep retries idempotent within the same chat and topic. A topic identifier must never merge leads, bypass consent checks, or advance the intake workflow by itself.
