@@ -606,3 +606,7 @@ Require every Telegram Business message, edit, deletion, and rights update carry
 ## Direct-message topic routing
 
 If Telegram direct-message topics are supported, treat `direct_messages_topic_id` as routing metadata only. Accept it only in configured direct-message contexts, reject missing, stale, or cross-chat topic identifiers, and keep retries idempotent within the same chat and topic. A topic identifier must never merge leads, bypass consent checks, or advance the intake workflow by itself.
+
+## Telegram login URL safeguards
+
+If outbound messages use Telegram `login_url` buttons, allow only reviewed HTTPS origins and construct URLs from server-side configuration. Never place lead details, consent state, chat identifiers, or reusable credentials in the query string, fragment, or button label. Validate returned authorization data independently, enforce a short age limit, and keep retries from creating duplicate lead transitions.
