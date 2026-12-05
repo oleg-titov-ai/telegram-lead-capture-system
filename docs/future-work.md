@@ -614,3 +614,7 @@ If outbound messages use Telegram `login_url` buttons, allow only reviewed HTTPS
 ## Telegram copy-text button safeguards
 
 If outbound messages use Telegram `copy_text` buttons, generate their contents from reviewed server-side templates and enforce a short length limit. Never place lead details, consent state, chat identifiers, tokens, or internal URLs on the clipboard, and provide visible nearby text explaining what will be copied. Button retries and duplicate deliveries must not advance lead state or create additional notifications.
+
+## Chosen-chat inline-query safeguards
+
+If Telegram buttons use `switch_inline_query_chosen_chat`, build the query from a reviewed server-side template and restrict eligible chat types to the intended workflow. Never embed lead details, consent state, internal identifiers, or reusable credentials in the query, and treat the chosen destination as user-controlled input. Duplicate selections must not merge leads, advance intake, or create repeated operator notifications.
