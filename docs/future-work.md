@@ -598,3 +598,7 @@ Treat Telegram `sender_business_bot` and business-connection references as routi
 ## Maintenance check — video-start metadata isolation
 
 Treat Telegram `video_start_timestamp` and related playback-position hints as presentation metadata, not as lead answers, urgency, consent, or evidence that media was viewed. They must not advance intake, enrich contacts, trigger duplicate owner notifications, or reset inactivity timers; process absent, changed, repeated, and unsupported values idempotently and exclude timestamps, media, message, chat, and user identifiers from routine logs.
+
+## Maintenance check — business-connection correlation
+
+Require every Telegram Business message, edit, deletion, and rights update carrying a business-connection identifier to match the currently authorized configured connection before touching lead state. Reject unknown, stale, or cross-tenant identifiers, make repeated and reordered updates idempotent, prevent contact merges and duplicate owner notifications, and exclude connection, bot, chat, message, and user identifiers from routine logs.
