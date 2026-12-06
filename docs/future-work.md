@@ -630,3 +630,7 @@ Generate inline-keyboard `callback_data` from short, versioned server-side token
 ## Telegram deep-link parameter safeguards
 
 Treat bot `start_parameter` values as untrusted routing hints rather than authorization or lead identity. Use short, opaque, expiring references, validate them against the intended campaign and chat context, and never encode contact details, consent state, internal IDs, or reusable credentials. Replayed, expired, malformed, or cross-campaign links must fail idempotently without merging leads or advancing intake.
+
+## Telegram Web App initialization validation
+
+If a Telegram Web App is introduced, verify `initData` with the bot-token-derived secret before using any field, enforce a short `auth_date` age, and bind one-time query references to the intended workflow. Treat client-decoded user and chat data as untrusted display hints, never authorization. Invalid, stale, or replayed initialization must fail idempotently without creating, merging, or advancing a lead.
