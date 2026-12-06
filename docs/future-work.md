@@ -634,3 +634,7 @@ Treat bot `start_parameter` values as untrusted routing hints rather than author
 ## Telegram Web App initialization validation
 
 If a Telegram Web App is introduced, verify `initData` with the bot-token-derived secret before using any field, enforce a short `auth_date` age, and bind one-time query references to the intended workflow. Treat client-decoded user and chat data as untrusted display hints, never authorization. Invalid, stale, or replayed initialization must fail idempotently without creating, merging, or advancing a lead.
+
+## Telegram Web App query-result safeguards
+
+If `answerWebAppQuery` is used, treat each `web_app_query_id` as a short-lived, single-use capability bound to the verified Web App initialization and intended response type. Reject missing, stale, replayed, or cross-workflow identifiers idempotently, and never place lead details or internal state in reusable result payloads. Sending a result must not create or advance a lead unless the normal validated intake step authorizes it.
