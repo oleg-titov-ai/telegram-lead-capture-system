@@ -622,3 +622,7 @@ If Telegram buttons use `switch_inline_query_chosen_chat`, build the query from 
 ## Current-chat inline-query safeguards
 
 If Telegram buttons use `switch_inline_query_current_chat`, generate the query from a reviewed server-side template and allow it only in explicitly configured chat contexts. Never embed lead details, consent state, internal identifiers, or reusable credentials in the query, and validate any resulting inline request independently. Repeated button presses must not advance lead state or produce duplicate operator notifications.
+
+## Telegram callback-data safeguards
+
+Generate inline-keyboard `callback_data` from short, versioned server-side tokens rather than lead details or workflow state. Enforce Telegram's size limit, bind each token to the intended action and chat context, expire it promptly, and reject unknown or replayed values idempotently. Button presses must not bypass consent, merge leads, or expose contact information in logs or operator messages.
