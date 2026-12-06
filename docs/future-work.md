@@ -626,3 +626,7 @@ If Telegram buttons use `switch_inline_query_current_chat`, generate the query f
 ## Telegram callback-data safeguards
 
 Generate inline-keyboard `callback_data` from short, versioned server-side tokens rather than lead details or workflow state. Enforce Telegram's size limit, bind each token to the intended action and chat context, expire it promptly, and reject unknown or replayed values idempotently. Button presses must not bypass consent, merge leads, or expose contact information in logs or operator messages.
+
+## Telegram deep-link parameter safeguards
+
+Treat bot `start_parameter` values as untrusted routing hints rather than authorization or lead identity. Use short, opaque, expiring references, validate them against the intended campaign and chat context, and never encode contact details, consent state, internal IDs, or reusable credentials. Replayed, expired, malformed, or cross-campaign links must fail idempotently without merging leads or advancing intake.
