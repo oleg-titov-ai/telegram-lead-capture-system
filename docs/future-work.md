@@ -618,3 +618,7 @@ If outbound messages use Telegram `copy_text` buttons, generate their contents f
 ## Chosen-chat inline-query safeguards
 
 If Telegram buttons use `switch_inline_query_chosen_chat`, build the query from a reviewed server-side template and restrict eligible chat types to the intended workflow. Never embed lead details, consent state, internal identifiers, or reusable credentials in the query, and treat the chosen destination as user-controlled input. Duplicate selections must not merge leads, advance intake, or create repeated operator notifications.
+
+## Current-chat inline-query safeguards
+
+If Telegram buttons use `switch_inline_query_current_chat`, generate the query from a reviewed server-side template and allow it only in explicitly configured chat contexts. Never embed lead details, consent state, internal identifiers, or reusable credentials in the query, and validate any resulting inline request independently. Repeated button presses must not advance lead state or produce duplicate operator notifications.
