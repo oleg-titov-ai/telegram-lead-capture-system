@@ -650,3 +650,7 @@ When answering Telegram inline queries, choose `cache_time` and `is_personal` de
 ## Reaction-update idempotency
 
 Treat Telegram message-reaction updates as replaceable state keyed by chat, message, actor scope, and update identity rather than as commands to advance lead capture. Duplicate, reordered, or removed reactions must converge to the same stored summary and must never submit consent, reveal lead details, or trigger outbound follow-up. Persist only the minimum reaction metadata required for the workflow, with bounded retention and no reusable credentials.
+
+## Deleted business-message reconciliation
+
+Treat Telegram deleted-business-message updates as idempotent tombstones for known message references, not as instructions to erase an entire lead or consent record. Reordered or repeated deletion notices should converge safely, preserve required audit facts under the configured retention policy, and remove cached message content that is no longer needed. Unknown references must be ignored or recorded minimally without exposing chat identifiers, lead details, or credentials in logs.
