@@ -646,3 +646,7 @@ When a callback arrives with `inline_message_id` instead of a chat message ident
 ## Inline-query cache isolation
 
 When answering Telegram inline queries, choose `cache_time` and `is_personal` deliberately. Results derived from user-specific workflow state must be marked personal or use effectively disabled caching, while shared cached results must contain only public, configuration-backed content. Cache keys and result IDs must not expose lead details, consent state, chat identifiers, or reusable credentials, and repeated delivery must not advance intake.
+
+## Reaction-update idempotency
+
+Treat Telegram message-reaction updates as replaceable state keyed by chat, message, actor scope, and update identity rather than as commands to advance lead capture. Duplicate, reordered, or removed reactions must converge to the same stored summary and must never submit consent, reveal lead details, or trigger outbound follow-up. Persist only the minimum reaction metadata required for the workflow, with bounded retention and no reusable credentials.
