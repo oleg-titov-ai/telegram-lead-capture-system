@@ -638,3 +638,7 @@ If a Telegram Web App is introduced, verify `initData` with the bot-token-derive
 ## Telegram Web App query-result safeguards
 
 If `answerWebAppQuery` is used, treat each `web_app_query_id` as a short-lived, single-use capability bound to the verified Web App initialization and intended response type. Reject missing, stale, replayed, or cross-workflow identifiers idempotently, and never place lead details or internal state in reusable result payloads. Sending a result must not create or advance a lead unless the normal validated intake step authorizes it.
+
+## Inline-message callback safeguards
+
+When a callback arrives with `inline_message_id` instead of a chat message identifier, resolve the action through a short-lived server-side token and the verified callback sender. Treat the opaque inline identifier only as delivery context, never lead identity or authorization, and keep it out of routine logs. Unknown, stale, or replayed callbacks must fail idempotently without merging leads, advancing intake, or notifying an operator twice.
