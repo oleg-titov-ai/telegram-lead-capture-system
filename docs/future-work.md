@@ -654,3 +654,7 @@ Treat Telegram message-reaction updates as replaceable state keyed by chat, mess
 ## Deleted business-message reconciliation
 
 Treat Telegram deleted-business-message updates as idempotent tombstones for known message references, not as instructions to erase an entire lead or consent record. Reordered or repeated deletion notices should converge safely, preserve required audit facts under the configured retention policy, and remove cached message content that is no longer needed. Unknown references must be ignored or recorded minimally without exposing chat identifiers, lead details, or credentials in logs.
+
+## Chat-background update isolation
+
+Treat Telegram chat-background or appearance updates as cosmetic metadata that cannot advance lead capture, alter consent, or trigger notifications. If the interface displays background-aware styling, derive it only from the latest validated update and fall back deterministically when fields are absent or unsupported. Do not retain downloaded artwork, chat identifiers, or user-specific theme data unless the product explicitly needs them and a bounded retention rule exists.
