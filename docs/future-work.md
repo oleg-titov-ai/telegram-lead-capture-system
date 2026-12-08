@@ -670,3 +670,7 @@ Treat Telegram giveaway-completion updates as informational events that cannot c
 ## Paid-media purchase isolation
 
 Treat Telegram paid-media purchase updates as payment-domain events that cannot create a lead, infer marketing consent, or advance the intake questionnaire. If the product later supports paid content, reconcile purchases through a dedicated idempotent ledger keyed by provider references and keep entitlement state separate from contact details. Do not copy payer identifiers, media payloads, transaction metadata, or credentials into lead records or routine logs.
+
+## Chat-boost removal isolation
+
+Treat Telegram chat-boost removal updates as community-state events that cannot create or disqualify a lead, revoke consent, or trigger follow-up. If boost status is displayed, reconcile repeated and reordered updates by the boost reference and retain only the minimum expiration or source category needed for presentation. Do not copy booster identities, chat identifiers, payment context, or credentials into lead records or routine logs.
