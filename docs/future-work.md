@@ -666,3 +666,7 @@ Treat Telegram message-effect identifiers as presentation-only metadata. They mu
 ## Giveaway-completion isolation
 
 Treat Telegram giveaway-completion updates as informational events that cannot create a lead, infer consent, change qualification state, or trigger follow-up. If the product displays giveaway status, reconcile repeated and reordered updates by the referenced message and retain only the minimum public outcome metadata needed for presentation. Do not copy winner identities, chat identifiers, prize details, or credentials into lead records or routine logs.
+
+## Paid-media purchase isolation
+
+Treat Telegram paid-media purchase updates as payment-domain events that cannot create a lead, infer marketing consent, or advance the intake questionnaire. If the product later supports paid content, reconcile purchases through a dedicated idempotent ledger keyed by provider references and keep entitlement state separate from contact details. Do not copy payer identifiers, media payloads, transaction metadata, or credentials into lead records or routine logs.
