@@ -658,3 +658,7 @@ Treat Telegram deleted-business-message updates as idempotent tombstones for kno
 ## Chat-background update isolation
 
 Treat Telegram chat-background or appearance updates as cosmetic metadata that cannot advance lead capture, alter consent, or trigger notifications. If the interface displays background-aware styling, derive it only from the latest validated update and fall back deterministically when fields are absent or unsupported. Do not retain downloaded artwork, chat identifiers, or user-specific theme data unless the product explicitly needs them and a bounded retention rule exists.
+
+## Message-effect metadata isolation
+
+Treat Telegram message-effect identifiers as presentation-only metadata. They must not alter lead state, consent, routing priority, deduplication keys, or notification eligibility, and unsupported or missing effects should fall back to the same plain-message workflow. Avoid persisting effect identifiers unless needed for rendering diagnostics, and never combine them with lead details, chat identifiers, or reusable credentials in logs.
