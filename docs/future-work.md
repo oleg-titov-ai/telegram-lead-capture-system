@@ -662,3 +662,7 @@ Treat Telegram chat-background or appearance updates as cosmetic metadata that c
 ## Message-effect metadata isolation
 
 Treat Telegram message-effect identifiers as presentation-only metadata. They must not alter lead state, consent, routing priority, deduplication keys, or notification eligibility, and unsupported or missing effects should fall back to the same plain-message workflow. Avoid persisting effect identifiers unless needed for rendering diagnostics, and never combine them with lead details, chat identifiers, or reusable credentials in logs.
+
+## Giveaway-completion isolation
+
+Treat Telegram giveaway-completion updates as informational events that cannot create a lead, infer consent, change qualification state, or trigger follow-up. If the product displays giveaway status, reconcile repeated and reordered updates by the referenced message and retain only the minimum public outcome metadata needed for presentation. Do not copy winner identities, chat identifiers, prize details, or credentials into lead records or routine logs.
