@@ -690,3 +690,7 @@ Treat Telegram direct-message pricing metadata as a messaging-policy input, not 
 ## Gift-upgrade isolation
 
 Treat Telegram gift-upgrade updates as account or commerce events that cannot create a lead, infer consent, change qualification, or trigger follow-up. If upgrade status is displayed, reconcile repeated updates by the immutable gift reference and keep payment or collectible metadata outside contact intake. Do not copy sender identity, recipient identity, value, artwork, chat identifiers, or credentials into lead records or routine logs.
+
+## Gift-transfer isolation
+
+Treat Telegram gift-transfer updates as account or collectible events that cannot create a lead, infer consent, change qualification, or trigger follow-up. If transfer status is displayed, reconcile repeated updates by the immutable gift reference and keep ownership history outside contact intake. Do not copy sender or recipient identity, value, artwork, chat identifiers, payment context, or credentials into lead records or routine logs.
