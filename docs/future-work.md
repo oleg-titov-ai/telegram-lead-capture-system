@@ -674,3 +674,7 @@ Treat Telegram paid-media purchase updates as payment-domain events that cannot 
 ## Chat-boost removal isolation
 
 Treat Telegram chat-boost removal updates as community-state events that cannot create or disqualify a lead, revoke consent, or trigger follow-up. If boost status is displayed, reconcile repeated and reordered updates by the boost reference and retain only the minimum expiration or source category needed for presentation. Do not copy booster identities, chat identifiers, payment context, or credentials into lead records or routine logs.
+
+## Business-hours snapshot handling
+
+Treat Telegram Business opening-hours data as display configuration, not as evidence that a person consented or that a lead should advance. Normalize timezone and interval boundaries into a versioned snapshot, handle overnight and temporarily unavailable periods deterministically, and fall back to a neutral availability message when data is missing. Do not copy business-account identifiers, private schedules, or credentials into lead records or routine logs.
