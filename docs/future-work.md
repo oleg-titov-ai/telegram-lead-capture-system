@@ -678,3 +678,7 @@ Treat Telegram chat-boost removal updates as community-state events that cannot 
 ## Business-hours snapshot handling
 
 Treat Telegram Business opening-hours data as display configuration, not as evidence that a person consented or that a lead should advance. Normalize timezone and interval boundaries into a versioned snapshot, handle overnight and temporarily unavailable periods deterministically, and fall back to a neutral availability message when data is missing. Do not copy business-account identifiers, private schedules, or credentials into lead records or routine logs.
+
+## Suggested-post approval isolation
+
+Treat Telegram suggested-post approval or rejection updates as publishing-workflow events that cannot create a lead, infer consent, or advance qualification. Reconcile repeated and reordered decisions by the immutable post reference, preserve only the minimum status and timestamp needed for presentation, and keep any payment workflow separate from contact intake. Do not copy draft content, reviewer identity, chat identifiers, or credentials into lead records or routine logs.
