@@ -686,3 +686,7 @@ Treat Telegram suggested-post approval or rejection updates as publishing-workfl
 ## Direct-message price isolation
 
 Treat Telegram direct-message pricing metadata as a messaging-policy input, not as lead qualification, consent, or payment confirmation. Snapshot the validated price and currency context used before sending, handle missing or changed values with a neutral retry path, and keep charging records separate from contact intake. Do not copy recipient identifiers, balances, invoice details, or credentials into lead records or routine logs.
+
+## Gift-upgrade isolation
+
+Treat Telegram gift-upgrade updates as account or commerce events that cannot create a lead, infer consent, change qualification, or trigger follow-up. If upgrade status is displayed, reconcile repeated updates by the immutable gift reference and keep payment or collectible metadata outside contact intake. Do not copy sender identity, recipient identity, value, artwork, chat identifiers, or credentials into lead records or routine logs.
