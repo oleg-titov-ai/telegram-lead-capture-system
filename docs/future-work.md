@@ -682,3 +682,7 @@ Treat Telegram Business opening-hours data as display configuration, not as evid
 ## Suggested-post approval isolation
 
 Treat Telegram suggested-post approval or rejection updates as publishing-workflow events that cannot create a lead, infer consent, or advance qualification. Reconcile repeated and reordered decisions by the immutable post reference, preserve only the minimum status and timestamp needed for presentation, and keep any payment workflow separate from contact intake. Do not copy draft content, reviewer identity, chat identifiers, or credentials into lead records or routine logs.
+
+## Direct-message price isolation
+
+Treat Telegram direct-message pricing metadata as a messaging-policy input, not as lead qualification, consent, or payment confirmation. Snapshot the validated price and currency context used before sending, handle missing or changed values with a neutral retry path, and keep charging records separate from contact intake. Do not copy recipient identifiers, balances, invoice details, or credentials into lead records or routine logs.
