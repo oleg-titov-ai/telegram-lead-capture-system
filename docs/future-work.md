@@ -702,3 +702,7 @@ Treat Telegram gift-conversion updates as account or commerce events that cannot
 ## Shared user and chat selection handling
 
 Treat Telegram `users_shared` and `chat_shared` service messages as explicit picker results, not as ordinary lead text. Accept them only for a pending, matching request in the configured chat, make repeated or delayed deliveries harmless, and do not create or advance a lead or infer consent from a selection. Persist only the reviewed identifier needed by the workflow, expire unmatched state promptly, and exclude user and chat identifiers from routine logs.
+
+## Unknown-update quarantine
+
+Route unrecognized Telegram update types to a bounded quarantine path instead of interpreting them as messages or lead answers. Record only the update category, schema version, and aggregate outcome, leave the active lead step and consent state unchanged, and make retries harmless. Unsupported payloads must expire without owner notifications, CRM writes, or storage of chat, user, business, message, or file identifiers.
