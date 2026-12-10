@@ -694,3 +694,7 @@ Treat Telegram gift-upgrade updates as account or commerce events that cannot cr
 ## Gift-transfer isolation
 
 Treat Telegram gift-transfer updates as account or collectible events that cannot create a lead, infer consent, change qualification, or trigger follow-up. If transfer status is displayed, reconcile repeated updates by the immutable gift reference and keep ownership history outside contact intake. Do not copy sender or recipient identity, value, artwork, chat identifiers, payment context, or credentials into lead records or routine logs.
+
+## Gift-conversion isolation
+
+Treat Telegram gift-conversion updates as account or commerce events that cannot create a lead, infer consent, change qualification, or trigger follow-up. If conversion status is displayed, reconcile repeated updates by the immutable gift reference and keep value, settlement, and ownership history outside contact intake. Do not copy identities, balances, collectible metadata, chat identifiers, or credentials into lead records or routine logs.
