@@ -710,3 +710,7 @@ Route unrecognized Telegram update types to a bounded quarantine path instead of
 ## Bot-command entity handling
 
 Recognize Telegram commands from validated `bot_command` entities and offsets rather than from an unrestricted text prefix alone. Accept only the reviewed command set for the active chat and bot username, treat repeated or delayed commands idempotently, and keep ordinary lead text that merely resembles a command unchanged. Unknown commands must not advance intake, alter consent, or create CRM records, and routine logs should omit message text and identifiers.
+
+## Telegram file-identifier boundary
+
+Treat `file_id` as a scoped retrieval handle and `file_unique_id` as media metadata, never as proof of a sender's identity, consent, ownership, or lead uniqueness. Validate the expected media type and active intake step before retrieval, expire unused handles, and make repeated deliveries idempotent without correlating people across chats. Routine logs and CRM records should omit both identifiers unless a reviewed workflow requires a short-lived reference.
