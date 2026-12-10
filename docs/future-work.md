@@ -706,3 +706,7 @@ Treat Telegram `users_shared` and `chat_shared` service messages as explicit pic
 ## Unknown-update quarantine
 
 Route unrecognized Telegram update types to a bounded quarantine path instead of interpreting them as messages or lead answers. Record only the update category, schema version, and aggregate outcome, leave the active lead step and consent state unchanged, and make retries harmless. Unsupported payloads must expire without owner notifications, CRM writes, or storage of chat, user, business, message, or file identifiers.
+
+## Bot-command entity handling
+
+Recognize Telegram commands from validated `bot_command` entities and offsets rather than from an unrestricted text prefix alone. Accept only the reviewed command set for the active chat and bot username, treat repeated or delayed commands idempotently, and keep ordinary lead text that merely resembles a command unchanged. Unknown commands must not advance intake, alter consent, or create CRM records, and routine logs should omit message text and identifiers.
