@@ -718,3 +718,7 @@ Treat `file_id` as a scoped retrieval handle and `file_unique_id` as media metad
 ## Link-preview metadata boundary
 
 Treat Telegram link-preview metadata as presentation context, not as verified lead content, identity, consent, or contact information. Do not fetch preview targets automatically, copy titles or descriptions into CRM fields, or let preview changes advance the active intake step; process only the user-submitted text and explicitly requested URL field. Repeated, missing, delayed, or malformed previews must remain idempotent, and routine logs should omit URLs, domains, message identifiers, and preview payloads.
+
+## Dice-result isolation
+
+Treat Telegram dice messages and their numeric outcomes as non-lead content unless a reviewed intake step explicitly requests that interaction. Validate the expected emoji and value range, keep repeated or delayed results idempotent, and do not infer identity, consent, qualification, or purchase intent from a roll. Unsupported dice updates must leave the active lead step unchanged and routine logs should omit chat, user, message, emoji, and result identifiers.
