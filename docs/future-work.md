@@ -722,3 +722,7 @@ Treat Telegram link-preview metadata as presentation context, not as verified le
 ## Dice-result isolation
 
 Treat Telegram dice messages and their numeric outcomes as non-lead content unless a reviewed intake step explicitly requests that interaction. Validate the expected emoji and value range, keep repeated or delayed results idempotent, and do not infer identity, consent, qualification, or purchase intent from a roll. Unsupported dice updates must leave the active lead step unchanged and routine logs should omit chat, user, message, emoji, and result identifiers.
+
+## Contact-request button boundary
+
+Accept a Telegram contact shared through a `request_contact` button only when the active intake step explicitly requested it in the same configured chat. Show the user how the value will be used, validate the expected fields, and do not treat a matching `user_id` or phone number alone as identity proof, marketing consent, or permission to enrich other records. Repeated, delayed, forwarded, or manually entered contacts must remain idempotent, and routine logs should omit contact data and identifiers.
