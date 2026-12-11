@@ -714,3 +714,7 @@ Recognize Telegram commands from validated `bot_command` entities and offsets ra
 ## Telegram file-identifier boundary
 
 Treat `file_id` as a scoped retrieval handle and `file_unique_id` as media metadata, never as proof of a sender's identity, consent, ownership, or lead uniqueness. Validate the expected media type and active intake step before retrieval, expire unused handles, and make repeated deliveries idempotent without correlating people across chats. Routine logs and CRM records should omit both identifiers unless a reviewed workflow requires a short-lived reference.
+
+## Link-preview metadata boundary
+
+Treat Telegram link-preview metadata as presentation context, not as verified lead content, identity, consent, or contact information. Do not fetch preview targets automatically, copy titles or descriptions into CRM fields, or let preview changes advance the active intake step; process only the user-submitted text and explicitly requested URL field. Repeated, missing, delayed, or malformed previews must remain idempotent, and routine logs should omit URLs, domains, message identifiers, and preview payloads.
