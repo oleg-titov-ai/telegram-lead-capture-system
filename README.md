@@ -156,9 +156,9 @@ telegram-lead-capture-system/
 2. Create a Telegram manager group.
 3. Add the bot to the manager group.
 4. Create a PostgreSQL database.
-5. Run SQL schema.
-6. Run SQL functions.
-7. Insert demo client.
+5. Run [`sql/001_schema.sql`](sql/001_schema.sql) in the intended database.
+6. Run [`sql/002_functions.sql`](sql/002_functions.sql) in the same database.
+7. For an isolated demo database, load [`sql/003_demo_data.sql`](sql/003_demo_data.sql) and confirm the demo client exists.
 8. Import or recreate n8n workflow.
 9. Add PostgreSQL credentials in n8n.
 10. Add Telegram credentials in n8n.
