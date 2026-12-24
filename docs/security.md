@@ -108,7 +108,7 @@ Public n8n workflow exports should not include:
 - real chat IDs
 - private URLs
 
-Use `n8n/workflow-placeholder.json` as a cleaned demo workflow.
+Use [`n8n/workflow-placeholder.json`](../n8n/workflow-placeholder.json) as a public demo placeholder, not a production backup. Review exports locally for node parameters, pinned data, execution samples, and credential references; do not attach the original export or raw scan results to a public issue or pull request.
 
 ---
 
