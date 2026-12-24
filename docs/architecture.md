@@ -12,17 +12,17 @@ This project documents two lead capture flows. The diagrams describe the recomme
 ```text
 Website lead form
         ↓
-n8n Webhook
+n8n POST Webhook
         ↓
 Normalize website form data
         ↓
 PostgreSQL function crm_process_web_lead()
         ↓
-Save lead in PostgreSQL
+Save valid lead in PostgreSQL
         ↓
-Return response to website
+Prepare and return public response to website
         ↓
-Send Telegram notification to owner / manager group
+If requested by result: notify owner / configured manager group
 ```
 
 ### Main idea
@@ -40,6 +40,8 @@ Telegram bot /start client_slug
         ↓
 n8n Telegram Trigger
         ↓
+Filter: private chat only
+        ↓
 Normalize Telegram message
         ↓
 PostgreSQL function crm_process_tg_message()
@@ -48,7 +50,7 @@ Save dialog state / save lead
         ↓
 Send reply to customer
         ↓
-Send Telegram notification to owner / manager group
+If requested by result: notify owner / configured manager group
 ```
 
 ### Main idea
