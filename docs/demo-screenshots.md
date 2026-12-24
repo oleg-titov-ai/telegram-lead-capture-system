@@ -1,6 +1,6 @@
 # 🖼️ Demo Screenshots
 
-This file is a placeholder for future demo screenshots.
+This guide covers the screenshots currently linked from the [README](../README.md) and suggested future captures. The six files listed under Current tracked file names are present in `docs/screenshots/`; the inventory is not a privacy or content review.
 
 Recommended screenshots:
 
@@ -23,7 +23,7 @@ Put screenshots here:
 docs/screenshots/
 ```
 
-Suggested file names:
+Current tracked file names:
 
 ```text
 docs/screenshots/01-website-button.png
@@ -33,6 +33,8 @@ docs/screenshots/04-manager-notification.png
 docs/screenshots/05-n8n-workflow.png
 docs/screenshots/06-postgresql-leads.png
 ```
+
+For a future end-to-end walkthrough, capture a separate synthetic success response after the website form submission instead of overwriting one of the existing README-linked images.
 
 ---
 
