@@ -108,7 +108,7 @@ Process only private Telegram chats:
 message.chat.type = private
 ```
 
-This prevents the bot from replying inside manager group chats.
+This prevents the bot from replying inside manager group chats. In an isolated demo, verify that a synthetic `private` chat reaches normalization while `group` and `supergroup` updates stop at the filter, before database writes or notifications. See the [setup checklist](../docs/setup-checklist.md) for the remaining workflow checks.
 
 ---
 
