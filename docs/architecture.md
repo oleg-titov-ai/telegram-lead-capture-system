@@ -1,6 +1,6 @@
 # 🧩 Architecture
 
-This project contains two lead capture flows:
+This project documents two lead capture flows. The diagrams describe the recommended integration; use the [n8n workflow notes](../n8n/workflow-notes.md) for node order, webhook method, response preparation, and the private-chat filter. Verify both branches locally before treating the diagrams as a tested deployment:
 
 1. Website form flow
 2. Telegram bot dialog flow
