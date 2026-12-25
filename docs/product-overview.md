@@ -10,7 +10,7 @@ A customer leaves a request, but the manager sees it too late, the data is copie
 
 Telegram Lead Capture System connects a website form and Telegram bot to one PostgreSQL-based lead workflow orchestrated by n8n.
 
-The same architecture can support several clients or websites through a `client_slug` and client configuration table.
+The same architecture can support several clients or websites through a `client_slug` and client configuration table. The repository provides a website widget, demo SQL, and an inactive [n8n workflow export](../n8n/workflow-placeholder.json) with connected example branches; it is not evidence that a production instance is configured or running.
 
 ## Customer Journey
 
@@ -23,11 +23,11 @@ n8n receives webhook
         ↓
 data is normalized and validated
         ↓
-lead is saved in PostgreSQL
+valid lead is saved in PostgreSQL
         ↓
-manager group receives Telegram alert
+website receives public response
         ↓
-website receives success response
+if requested: owner and configured manager group receive alerts
 ```
 
 ### Telegram Bot
@@ -37,13 +37,15 @@ Customer opens bot from website
         ↓
 /start contains client identifier
         ↓
+private-chat filter
+        ↓
 bot asks several short questions
         ↓
 dialog state is stored in PostgreSQL
         ↓
 completed lead is saved
         ↓
-manager group receives notification
+if requested: owner and configured manager group receive alerts
 ```
 
 ## Core Product Modules
