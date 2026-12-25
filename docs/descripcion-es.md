@@ -2,9 +2,9 @@
 
 ## Resumen
 
-**Telegram Lead Capture System** es una automatización para recibir solicitudes desde un formulario web o un bot de Telegram, guardarlas en PostgreSQL y notificar inmediatamente a un gerente o grupo de ventas.
+**Telegram Lead Capture System** muestra una arquitectura para recibir solicitudes desde un formulario web o un bot de Telegram, guardarlas en PostgreSQL y generar avisos según el resultado y la configuración del cliente.
 
-La solución utiliza n8n como orquestador y puede adaptarse a varios clientes, sitios web o sucursales.
+La solución utiliza n8n como orquestador y puede adaptarse a varios clientes, sitios web o sucursales. El [flujo de ejemplo](../n8n/workflow-placeholder.json) contiene ramas conectadas, pero está inactivo y requiere configuración y pruebas locales.
 
 ## Funciones principales
 
@@ -27,7 +27,9 @@ Validación y normalización
       ↓
 PostgreSQL
       ↓
-Notificación en Telegram
+Respuesta pública al formulario
+      ↓
+Aviso al responsable o grupo, si corresponde
 ```
 
 ## Flujo del bot
@@ -35,13 +37,15 @@ Notificación en Telegram
 ```text
 Cliente abre el bot
       ↓
+Filtro: solo chat privado
+      ↓
 Bot hace preguntas
       ↓
 PostgreSQL guarda el estado
       ↓
 Lead completado
       ↓
-Aviso al gerente
+Aviso al gerente, si corresponde
 ```
 
 ## Valor para el negocio
