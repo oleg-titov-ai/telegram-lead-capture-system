@@ -30,8 +30,8 @@ Use this checklist to deploy a demo or production version.
 
 - [ ] Create PostgreSQL credentials in n8n.
 - [ ] Create Telegram credentials in n8n.
-- [ ] Create or import the workflow.
-- [ ] Add website webhook node.
+- [ ] Import the inactive [workflow placeholder](../n8n/workflow-placeholder.json) into a demo n8n instance. Inspect the existing connected website and Telegram branches; bind credentials and notification destinations to demo resources before any activation.
+- [ ] Review the existing website webhook node and its test URL.
 - [ ] Confirm the webhook accepts only the intended HTTP method.
 - [ ] Record rejected HTTP methods in metadata-only operational logs.
 - [ ] Reject unexpected webhook content types before processing input.
@@ -40,8 +40,7 @@ Use this checklist to deploy a demo or production version.
 - [ ] Normalize and trim text fields before database writes and notifications.
 - [ ] Validate the expected origin or client identifier before processing website submissions.
 - [ ] Confirm malformed requests return a clear 4xx response without creating a lead record.
-- [ ] Add Telegram trigger node.
-- [ ] Add filter: process only private Telegram chats.
+- [ ] Review the existing Telegram trigger and private-chat filter.
 - [ ] Test website form branch.
 - [ ] Test Telegram bot branch.
 
