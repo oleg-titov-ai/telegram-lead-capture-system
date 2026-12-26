@@ -2,6 +2,8 @@
 
 A simple **n8n + PostgreSQL + Telegram** automation for capturing website leads and sending them directly to a manager or Telegram group.
 
+> Repository status: the schema, SQL functions, website widget and connected but inactive [n8n demo workflow](n8n/workflow-placeholder.json) are checked in. The features below describe the intended integration, not a verified production deployment. Use the [setup checklist](docs/setup-checklist.md) and [architecture notes](docs/architecture.md) before activating any public webhook.
+
 ## 🇬🇧 Short Description
 
 **Telegram Lead Capture System** is an automation template for capturing leads from a website form and Telegram bot.
@@ -23,7 +25,9 @@ This project is useful for **B2B, services, manufacturing, supply companies, con
 
 **Telegram Lead Capture System** — это шаблон автоматизации для приёма заявок с сайта и Telegram-бота.
 
-Система позволяет:
+В репозитории есть демонстрационные SQL-функции, виджет и неактивный workflow n8n. Перед запуском требуется локальная настройка и проверка на синтетических заявках.
+
+Предусмотренные возможности:
 
 - принимать заявки через форму на сайте;
 - запускать Telegram-бота по кнопке на сайте;
