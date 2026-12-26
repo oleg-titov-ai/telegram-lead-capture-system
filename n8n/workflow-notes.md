@@ -45,6 +45,8 @@ The final public demo URL should look like:
 https://n8n.example.com/webhook/lead-form
 ```
 
+The checked-in [workflow placeholder](workflow-placeholder.json) uses `responseMode: responseNode`, an explicit HTTP 200 response with only `ok` and `message`, and a wildcard allowed origin. The demo response status is therefore not proof of successful lead processing: inspect the response body and verify persistence separately. Before production use, restrict origins to the intended client sites and define explicit error status handling; the current placeholder does not implement these checks.
+
 Do not publish real production webhook URLs if the repository is public.
 
 ---
