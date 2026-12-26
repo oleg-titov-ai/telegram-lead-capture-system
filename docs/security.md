@@ -92,6 +92,8 @@ Confirm demo error examples contain generic messages and never copy raw database
 
 Confirm demo execution logs are scrubbed of real chat IDs, webhook URLs, and database connection details before publication.
 
+The [demo schema](../sql/001_schema.sql) includes `leads.raw_data` as JSONB in addition to normalized contact fields; `crm_process_web_lead` stores the supplied input there. Redacting only the visible contact columns is not sufficient for a safe export. Use an isolated synthetic database for portfolio evidence, and inspect nested JSON, dialog state, and notification text as separate sources of identifiers before sharing.
+
 Confirm published screenshots contain no notification previews, browser profiles, or other incidental account metadata.
 
 ---
