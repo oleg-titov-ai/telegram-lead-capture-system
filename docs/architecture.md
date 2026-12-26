@@ -27,7 +27,9 @@ If requested by result: notify owner / configured manager group
 
 ### Main idea
 
-A customer submits a website form. n8n receives the request, normalizes the data, sends it to PostgreSQL, and returns a public response to the website. If the lead is valid, Telegram notifications are sent to the owner and/or manager group.
+A customer submits a website form. n8n receives the request, normalizes the data, sends it to PostgreSQL, and returns a public response to the website. If the lead is accepted, the workflow may notify the owner and/or manager group.
+
+The current [`crm_process_web_lead`](../sql/002_functions.sql) checks that the client exists and is active, then inserts the lead and its raw input. It does not enforce consent, required-field validation, or HTML escaping of notification text. Treat these as pending server-side acceptance criteria and check them with synthetic input before enabling public submissions.
 
 ---
 
