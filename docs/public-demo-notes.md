@@ -5,6 +5,7 @@ Use this note when preparing a public demo of the repository.
 ## Demo Goals
 
 - Follow the [showcase script](showcase-script.md) using an isolated demo workflow and synthetic form submission. Record the public webhook result, stored demo lead, and test-only notification outcome separately; a successful form response is not proof that the manager notification was delivered. Never send a demonstration to a real customer or production group.
+- Include a negative synthetic check with an unknown or inactive demo client slug. The SQL function returns `ok=false` before inserting a lead for those cases; the current workflow can still return HTTP 200. Compare demo lead counts before and after the rejected submission and confirm no test notification is produced. Record observed results separately from the expected behavior.
 - Explain the system architecture.
 - Keep setup steps understandable.
 - Use demo values only.
