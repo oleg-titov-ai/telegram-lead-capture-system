@@ -59,6 +59,8 @@ If requested by result: notify owner / configured manager group
 
 A customer clicks the Telegram button on the website. The bot starts with `/start client_slug`, asks short questions, stores dialog state in PostgreSQL, creates a lead, and notifies managers.
 
+The current [`crm_process_tg_message`](../sql/002_functions.sql) resets an existing dialog for the same client and chat when `/start` with that client slug is repeated. For subsequent messages it selects the most recently updated incomplete dialog for the chat, regardless of client. This can leave older incomplete dialogs eligible after a newer one finishes; before multi-client deployment, define explicit dialog-switching and expiry behavior and test with two synthetic clients in one test chat.
+
 ---
 
 ## 🗄️ PostgreSQL Role
