@@ -32,6 +32,8 @@ Respuesta pública al formulario
 Aviso al responsable o grupo, si corresponde
 ```
 
+La función SQL actual comprueba que el cliente exista y esté activo, pero no valida el consentimiento ni todos los campos obligatorios antes de guardar una solicitud. La validación del diagrama es un objetivo pendiente, no una garantía de la implementación. Consulta las [notas de arquitectura](architecture.md) y prueba los rechazos con datos sintéticos antes de habilitar el webhook público.
+
 ## Flujo del bot
 
 ```text
