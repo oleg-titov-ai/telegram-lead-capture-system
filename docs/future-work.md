@@ -4,10 +4,9 @@ Small improvements to consider next.
 
 ## Short Term
 
-- Link documentation from the README.
-- Add a demo user journey.
-- Add safe sample messages.
-- Clarify setup steps.
+- Review the [README](../README.md) documentation links and [setup checklist](setup-checklist.md) against the current workflow before activation.
+- Use the existing [showcase script](showcase-script.md) for a synthetic website submission and the alternative Telegram user journey; refresh screenshots or sample messages only if they differ from the current demo.
+- Prioritize the pending server-side consent validation described in the [workflow notes](../n8n/workflow-notes.md) before exposing the website webhook.
 
 ## Medium Term
 
