@@ -152,6 +152,8 @@ return [{
 }];
 ```
 
+Before sending normalized input to PostgreSQL, reject or handle non-text and whitespace-only messages without advancing the dialog. The example maps missing text to an empty string, and the checked-in SQL function advances an active step without checking that the answer is nonblank. In an isolated demo, verify that an empty answer leaves the current step and lead count unchanged once validation is implemented.
+
 ### PostgreSQL query example
 
 ```sql
