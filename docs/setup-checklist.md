@@ -23,6 +23,7 @@ Use this checklist to deploy a demo or production version.
 - [ ] Run `sql/002_functions.sql`.
 - [ ] For an isolated demo database only, run `sql/003_demo_data.sql` after the schema and functions scripts succeed.
 - [ ] Check that the demo client exists and uses placeholder contact data; do not load demo seed data into production.
+- [ ] Start each baseline walkthrough with a fresh isolated demo database: `sql/003_demo_data.sql` upserts the demo client but also inserts a synthetic website lead via `crm_process_web_lead`, so rerunning the seed is not a clean reset.
 
 ---
 
