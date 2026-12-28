@@ -72,6 +72,8 @@ PostgreSQL stores:
 - leads;
 - optional payment records.
 
+In the [demo schema](../sql/001_schema.sql), deleting a client cascades to its dialogs and payments, but lead rows are retained with `client_id` set to `NULL`. Client removal is therefore not a lead-data erasure or demo reset mechanism. Define lead retention separately and verify cleanup only with synthetic records in an isolated database.
+
 Business logic is handled by PostgreSQL functions:
 
 - `crm_process_web_lead(input_data jsonb)`
