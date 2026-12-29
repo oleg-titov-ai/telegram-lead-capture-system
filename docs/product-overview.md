@@ -57,8 +57,9 @@ if requested: owner and configured manager group receive alerts
 - PostgreSQL lead storage;
 - dialog state management;
 - manager notifications;
-- duplicate and validation logic;
 - demo placeholders and secure configuration.
+
+Complete server-side field and consent validation and duplicate detection are planned extensions, not implemented guarantees of the current demo. See the [architecture](architecture.md) and [workflow notes](../n8n/workflow-notes.md) for the current validation boundaries.
 
 ## Suitable Industries
 
