@@ -50,6 +50,8 @@ Lead completado
 Aviso al gerente, si corresponde
 ```
 
+El flujo debe rechazar o gestionar los mensajes sin texto y las respuestas en blanco sin avanzar la conversación. La función SQL de ejemplo aún no valida que la respuesta contenga texto antes de pasar al siguiente paso. Consulta las [notas del flujo](../n8n/workflow-notes.md) y comprueba este caso con datos sintéticos antes de habilitar el bot.
+
 ## Valor para el negocio
 
 - respuesta más rápida;
