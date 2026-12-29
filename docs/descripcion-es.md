@@ -32,7 +32,7 @@ Respuesta pública al formulario
 Aviso al responsable o grupo, si corresponde
 ```
 
-La función SQL actual comprueba que el cliente exista y esté activo, pero no valida el consentimiento ni todos los campos obligatorios antes de guardar una solicitud. La validación del diagrama es un objetivo pendiente, no una garantía de la implementación. Consulta las [notas de arquitectura](architecture.md) y prueba los rechazos con datos sintéticos antes de habilitar el webhook público.
+La función SQL actual comprueba que el cliente exista y esté activo, pero no valida el consentimiento ni todos los campos obligatorios antes de guardar una solicitud. La validación del diagrama es un objetivo pendiente, no una garantía de la implementación. El flujo de ejemplo puede responder HTTP 200 incluso cuando el resultado contiene `ok=false`; comprueba el cuerpo de la respuesta, el registro en PostgreSQL y el resultado del aviso por separado. Consulta las [notas de arquitectura](architecture.md) y prueba los rechazos con datos sintéticos antes de habilitar el webhook público.
 
 ## Flujo del bot
 
