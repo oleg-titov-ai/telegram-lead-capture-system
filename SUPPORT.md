@@ -21,6 +21,8 @@ Before opening an issue:
 - whether the issue is related to the website widget, Telegram bot, n8n, PostgreSQL, or notifications;
 - safe logs with secrets removed.
 
+For website-form issues, report the HTTP status, the sanitized `ok` result and whether the synthetic lead was persisted separately. The [workflow placeholder](n8n/workflow-placeholder.json) uses an explicit HTTP 200 response; that status alone does not establish successful processing. Keep the notification outcome separate from lead persistence.
+
 ## What Not to Include
 
 Do not include Telegram tokens, PostgreSQL passwords, n8n credentials, private webhook URLs, real chat IDs, real leads, customer phones, customer emails, or `.env` files.
