@@ -4,7 +4,7 @@ This file keeps lightweight maintenance rules for Telegram Lead Capture System.
 
 ## Regular Checks
 
-- Keep website widget examples generic.
+- Keep [website widget](../website/lead-widget.html) examples generic. For a visual-only preview, open and close the form without submitting; the checked-in `DEMO_WEBHOOK_URL` is a placeholder, not a configured endpoint. Exercise submission only with an isolated demo endpoint and synthetic values, including a neutral page URL.
 - Keep Telegram bot examples free from real chats.
 - Review n8n webhook assumptions after workflow changes.
 - Keep PostgreSQL schema notes current.
