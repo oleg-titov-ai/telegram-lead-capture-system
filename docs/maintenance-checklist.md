@@ -16,7 +16,7 @@ Verify each synthetic lead has a non-sensitive correlation identifier in logs so
 
 Review stale synthetic leads periodically to confirm follow-up status, retry history, and ownership remain consistent across CRM and notifications.
 
-Inspect one test manager notification to confirm it contains only the fields needed for follow-up and no internal database identifiers.
+Inspect one synthetic manager notification to confirm it contains only the fields needed for follow-up. Both demo SQL paths include a `Lead ID` in the notification text; use that synthetic reference to correlate the notification with its saved row, but do not expose real lead IDs, database connection details, or raw execution data in portfolio screenshots.
 
 Confirm demo lead cleanup follows the documented retention period and does not remove active test cases unexpectedly.
 
