@@ -1,6 +1,6 @@
 # Maintenance Checks
 
-Before a demo or deployment:
+These are acceptance criteria for a future connected deployment, not recorded test results. The [current demo](product-overview.md) has an inactive workflow and does not guarantee server-side consent validation or duplicate protection. For a portfolio-only review, work with an isolated database and synthetic input; record integration checks separately as untested until they can be exercised safely.
 
 - Verify repeated webhook deliveries do not create duplicate leads or notifications.
 - Confirm malformed optional fields are rejected or normalized consistently.
