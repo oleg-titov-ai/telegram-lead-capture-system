@@ -84,7 +84,7 @@ Confirm any demo webhook payload contains only synthetic names, phone numbers, e
 
 Confirm example domains and webhook URLs resolve only to neutral demo placeholders, never production infrastructure.
 
-Confirm demo form fixtures and screenshots use the same synthetic contact set so no real lead data is mixed into examples.
+Confirm demo form fixtures and screenshots use the same synthetic contact set so no real lead data is mixed into examples. The [widget](../website/lead-widget.html) also submits `window.location.href` as `page_url` and `navigator.userAgent` as `user_agent`; review URL query strings, fragments and browser metadata separately. Use a neutral demo page and avoid including session identifiers or copied browser metadata in public payload examples.
 
 Confirm sample webhook headers use placeholders and do not reveal production authentication or tracing values.
 
