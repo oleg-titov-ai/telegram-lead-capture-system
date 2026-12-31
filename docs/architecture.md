@@ -29,6 +29,8 @@ If requested by result: notify owner / configured manager group
 
 A customer submits a website form. n8n receives the request, normalizes the data, sends it to PostgreSQL, and returns a public response to the website. If the lead is accepted, the workflow may notify the owner and/or manager group.
 
+The [demo widget](../website/lead-widget.html) parses the response as JSON and resets the form only when the response's `ok` field is truthy; it does not check the HTTP status separately. For local integration tests, return an explicit boolean `ok` and a public-safe message, and verify that rejection, malformed JSON, and network failure leave the entered synthetic fields intact. Prevent duplicate processing on the server rather than relying on the widget to disable repeated submissions.
+
 The current [`crm_process_web_lead`](../sql/002_functions.sql) checks that the client exists and is active, then inserts the lead and its raw input. It does not enforce consent, required-field validation, or HTML escaping of notification text. Each accepted call inserts a lead; the function does not implement a request-id deduplication check. Treat these as pending server-side acceptance criteria, including replaying one synthetic submission after a simulated response failure, before enabling public submissions.
 
 ---
