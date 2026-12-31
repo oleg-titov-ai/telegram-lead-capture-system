@@ -77,6 +77,8 @@ The placeholder normalizes `personal_data_agree` to true only for the Boolean `t
 
 ### PostgreSQL query example
 
+Both SQL examples in this guide call functions that can change database state even though the outer statement is `SELECT`. Run them only against an isolated demo database with synthetic input; use ordinary read-only table queries to inspect existing leads or dialog state without submitting another request.
+
 ```sql
 SELECT crm_process_web_lead(
   '{{ JSON.stringify($json).replace(/'/g, "''") }}'::jsonb
