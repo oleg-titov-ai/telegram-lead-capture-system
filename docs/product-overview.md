@@ -73,15 +73,16 @@ Complete server-side field and consent validation and duplicate detection are pl
 - agencies;
 - companies with several websites or branches.
 
-## Business Value
+## Intended Business Value
 
 - faster response to new requests;
 - fewer lost leads;
 - one database for website and Telegram sources;
 - easier manager notifications;
 - reusable deployment for several clients;
-- lower setup cost than a full custom CRM;
 - clear foundation for later CRM integration.
+
+These are design goals, not measured outcomes. Evaluate response time, missed requests and deployment cost in a configured pilot before making comparative claims.
 
 ## Recommended Production Extensions
 
