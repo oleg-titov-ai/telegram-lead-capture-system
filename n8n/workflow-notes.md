@@ -170,6 +170,8 @@ SELECT crm_process_tg_message(
 
 The placeholder sends manager notifications in HTML parse mode, while `crm_process_web_lead` builds `owner_text` by concatenating form fields. Before enabling notifications, escape untrusted text for the chosen message format (or use plain text). Test with synthetic punctuation such as `A & B` and verify that the displayed text matches the input without a formatting error. This is a pending acceptance check, not a verified escaping guarantee.
 
+In both connected placeholder branches, the group check is reached only through the true output of the `notify_owner` condition. When it is true, the owner-send node and group-ID check are separate downstream branches; no separate owner-ID guard precedes the owner send. Verify the intended owner-only, owner-plus-group and no-notification cases with synthetic destinations, and define the expected behavior if an owner ID is absent before activation.
+
 Expected PostgreSQL result fields:
 
 ```json
