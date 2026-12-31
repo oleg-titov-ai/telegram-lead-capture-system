@@ -52,14 +52,14 @@ Aviso al gerente, si corresponde
 
 El flujo debe rechazar o gestionar los mensajes sin texto y las respuestas en blanco sin avanzar la conversación. La función SQL de ejemplo aún no valida que la respuesta contenga texto antes de pasar al siguiente paso. Consulta las [notas del flujo](../n8n/workflow-notes.md) y comprueba este caso con datos sintéticos antes de habilitar el bot.
 
-## Valor para el negocio
+## Valor previsto para el negocio
 
-- respuesta más rápida;
-- menos leads perdidos;
-- base de datos centralizada;
-- despliegue reutilizable;
-- integración futura con CRM;
-- coste menor que un CRM personalizado completo.
+- reducir el tiempo de respuesta y la pérdida de solicitudes;
+- centralizar los registros;
+- reutilizar el diseño en distintos despliegues;
+- facilitar una futura integración con CRM.
+
+Son objetivos del diseño, no resultados medidos. La reducción de costes y tiempos deberá evaluarse en un despliegue verificado.
 
 ## Seguridad
 
