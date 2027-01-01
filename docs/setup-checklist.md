@@ -39,7 +39,7 @@ Use this checklist to deploy a demo or production version.
 - [ ] Enforce a reasonable maximum webhook payload size.
 - [ ] Log rejected oversized requests using metadata only, without storing submitted field values.
 - [ ] Normalize and trim text fields before database writes and notifications.
-- [ ] Validate the expected origin or client identifier before processing website submissions.
+- [ ] Validate the expected client identifier and allowed browser origin before processing website submissions. Treat the public client slug as routing metadata, not a credential; origin restrictions alone do not authenticate direct requests. Verify rejected synthetic submissions create no lead or manager notification.
 - [ ] Confirm malformed requests return a clear 4xx response without creating a lead record.
 - [ ] Review the existing Telegram trigger and private-chat filter.
 - [ ] Test website form branch.
