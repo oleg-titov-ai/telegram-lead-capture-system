@@ -73,6 +73,8 @@ Expected normalized object:
 }
 ```
 
+The normalization node also defaults a missing or empty `client_slug` to `demo-client`. This is a demo convenience, not client identification or authorization. Before using the workflow with multiple clients, require an explicit valid routing identifier and test that a synthetic request with the identifier omitted does not silently create a lead for the demo client.
+
 The placeholder normalizes `personal_data_agree` to true only for the Boolean `true` or the string `"true"`. The checked-in [`crm_process_web_lead`](../sql/002_functions.sql) stores the input as `raw_data` but does not reject missing or false consent before inserting a lead. Before exposing this webhook, enforce consent on the server side when required by the form's policy. In an isolated demo, submit synthetic payloads with missing and false consent and verify both are rejected without a lead insert or notification; this is a pending acceptance check, not current behavior.
 
 ### PostgreSQL query example
