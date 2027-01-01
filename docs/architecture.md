@@ -61,6 +61,8 @@ If requested by result: notify owner / configured manager group
 
 A customer clicks the Telegram button on the website. The bot starts with `/start client_slug`, asks short questions, stores dialog state in PostgreSQL, creates a lead, and notifies managers.
 
+The current start-command parser matches the `/start` prefix and removes occurrences of that text to derive the client slug; it does not validate an exact command token. Before multi-client deployment, define exact parsing and test valid `/start demo-client`, bare `/start`, and malformed prefix input such as `/startdemo-client` using synthetic dialogs; malformed commands must not accidentally reset or advance a dialog.
+
 The current [`crm_process_tg_message`](../sql/002_functions.sql) resets an existing dialog for the same client and chat when `/start` with that client slug is repeated. For subsequent messages it selects the most recently updated incomplete dialog for the chat, regardless of client. This can leave older incomplete dialogs eligible after a newer one finishes; before multi-client deployment, define explicit dialog-switching and expiry behavior and test with two synthetic clients in one test chat. The function also rechecks client activity before advancing an existing dialog. If a client becomes inactive mid-dialog, it returns an unavailable-channel message without completing or clearing the dialog; reactivation may therefore make that dialog eligible again. Verify this transition with synthetic records before treating deactivation as cancellation.
 
 ---
