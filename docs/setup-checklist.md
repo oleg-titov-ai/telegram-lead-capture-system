@@ -87,12 +87,10 @@ Use this checklist to deploy a demo or production version.
 - [ ] Confirm only one worker owns each notification retry attempt to prevent duplicate manager messages.
 - [ ] Confirm retry ownership is released after worker failure so another worker can continue safely.
 - [ ] Confirm retryable notification failures are visible in operational status without exposing lead contents.
-- [ ] Monitor the age of pending manager notifications so stalled retries are visible.
+- [ ] Report both the pending-notification count and oldest pending age in non-sensitive operational status; review them together before declaring the queue healthy so stalled retries remain visible.
 - [ ] Stop retrying notifications after the documented maximum age and surface them for manual review.
 - [ ] Reconcile queued, sent, failed, and expired notification counts after a retry test.
 - [ ] Audit a retry test by request ID and confirm no manager receives the same notification twice.
-- [ ] Confirm the oldest pending notification age is included in non-sensitive operational status.
-- [ ] Confirm the pending-notification count and oldest age are reviewed together before declaring the queue healthy.
 - [ ] Confirm a released retry lock cannot be reclaimed by the same failed worker instance.
 - [ ] Confirm retry queue audit records identify the owning worker instance without storing lead contents.
 - [ ] Confirm retry queue timestamps use the same documented timezone as lead creation timestamps.
