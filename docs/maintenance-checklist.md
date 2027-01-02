@@ -1,8 +1,8 @@
 # Maintenance checklist
 
-Before a demo, test duplicate-webhook handling, malformed optional fields, manager notifications, and removal of real chat IDs and customer data.
+The checked-in [workflow scaffold](../n8n/workflow-placeholder.json) contains connected website and Telegram branches but remains inactive. Review the [architecture](architecture.md) and [setup checklist](setup-checklist.md) before any isolated synthetic demo. Duplicate-webhook handling, malformed-field rejection, and notification retry behavior are pending acceptance checks where the current SQL or workflow does not implement them; do not record them as passed based on inspection alone. Confirm that no real chat IDs or customer data enter the demo.
 
-Confirm the consent text and privacy-policy link are visible and valid in every public lead-entry path.
+Confirm the consent text and privacy-policy link are visible and valid in each lead-entry path that requires them. Define and verify the consent policy for the Telegram dialog separately from the website form.
 
 Submit a synthetic duplicate lead after workflow changes to confirm retries do not create extra CRM records or notifications.
 
